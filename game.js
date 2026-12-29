@@ -1533,8 +1533,8 @@ if(skinFlight&&!shrinking){$('scale').textContent='Section'}else if(shrinking){$
 $('warp').style.opacity=warp;gl.clearColor(...bg[level],1);
 }
 function ship(){
-let openingBank=((!biome||gastric.entryTime<ENTRY)&&level===0&&autoPilot?1-sm(.016,.465,phase):0);let basis=[...R,...A,...mul(F,-1)],turn=mm(rotZ(-roll*1.76),rotX((biome?.132:-.134)+.04*sin(time*.83))),rot=mm(basis,mm(turn,mm(rotY(.92*openingBank),rotX(.263*openingBank)))),size=(.21+.065*openingBank)*min(W/H,1.51)/zoom*shipScale;
-let p=add(eye,add(mul(F,1.68),mul(A,((biome?-.73:-.801)+.039*openingBank+.026*sin(time*2.4))/zoom)));
+let openingBank=((!biome||gastric.entryTime<ENTRY)&&level===0&&autoPilot?1-sm(.016,.465,phase):0);let basis=[...R,...A,...mul(F,-1)],turn=mm(rotZ(-roll*1.76),rotX((biome?.132:-.134)+.04*sin(time*.83))),rot=mm(basis,mm(turn,mm(rotY(.92*openingBank),rotX(.263*openingBank)))),size=(.21+.065*openingBank)*min(W/H,1.51)/zoom*shipScale*helm.size;
+let p=add(eye,add(mul(F,1.68),mul(A,((biome?-.73:-.801)+.08*max(0,helm.size-1)+.039*openingBank+.026*sin(time*2.4))/zoom)));
 if(biome){gl.uniform1f(U.fog,0);size*=1+.045*sin(time*.71)}gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);
 for(let b of parts.ship)draw(b.id,p,size,b.alpha,b.lit?2:8,b.lit?.72:.032,biome&&!b.lit?[.85,.735,.602]:ones,rot);
 for(let a of [[-1.18,0,1.274],[1.18,0,1.274],[0,-.05,1.66]]){
@@ -1565,7 +1565,7 @@ function chooseScene(){
   let d=sub(p,eye),l=dot(d,F),sx=W/2+dot(d,R)/l*zoom*H/2,sy=H/2-dot(d,A)/l*zoom*H/2,edge=W/2+(x+side*1.5-mid[0])*px*far/(far-z),text=(spot.over?(matchMedia('(pointer:coarse)').matches?'Tap':'Click')+': in at the ':'In at the ')+spotName(q);
   if(tag.lastChild.textContent!==text)tag.lastChild.textContent=text;tag.className=side<0?'left':'right';let wide=tag.offsetWidth,left=clamp(side<0?edge-wide:edge,6,W-wide-6);tag.style.transform='translate('+left+'px,'+(sy-8)+'px)';tag.style.setProperty('--line',max(0,abs(sx-(side<0?left+wide:left))-20)+'px');
   // Nadi-01 waits beside the place, with its nose towards it.
-  let c=add(p,[side*.62,.5+.05*sin(time*1.1),1.25]),f=unit(sub(p,c)),r=unit(cross(f,Y)),a=cross(r,f),turn=[...r,...a,...mul(f,-1)],size=.15;for(let b of parts.ship)draw(b.id,c,size,b.alpha,b.lit?2:8,b.lit?.72:.032,b.lit?ones:[.85,.735,.602],turn);
+  let big=pow(helm.size,.7),c=add(p,[side*(.47+.15*big),.5+.05*sin(time*1.1),1.25]),f=unit(sub(p,c)),r=unit(cross(f,Y)),a=cross(r,f),turn=[...r,...a,...mul(f,-1)],size=.15*big;for(let b of parts.ship)draw(b.id,c,size,b.alpha,b.lit?2:8,b.lit?.72:.032,b.lit?ones:[.85,.735,.602],turn);
   for(let e of [[-1.18,0,1.274],[1.18,0,1.274],[0,-.05,1.66]]){let u=add(c,mv(turn,mul(e,size)));shine(u,size*1.5,cyan,.5);shine(u,size*.6,white,.55)}}
  fxRender()}
 
@@ -5966,7 +5966,7 @@ QUESTS.push(
    if(answer===right){if(q.t<end-time*.55)fast++;if(!stop){let a=AMINO[codon],look=kind(a),o=questAdd({look,r:.36,p:where1(0),spin:.3,glow:THINGS[look].tint.map(x=>min(1,x)),shine:.12,step(o,dt){o.p=lerp(o.p,where1(chain.length-1-o.no),1-Math.exp(-dt*6))}});o.no=chain.length;chain.push(o);puff(o.p,[1,.9,.6],10,.6);voice(420+20*n,640+30*n,.18,.08,'sine');q.hint='';Q.say(a[0].toUpperCase()+a.slice(1),codon+' and '+want+' fit.')}else Q.say('Stop means: the chain is finished');n++}
    else{miss++;voice(180,90,.4,.25,'triangle');Q.say(answer?'No. '+codon+(stop?' means stop':' needs '+want):'Too late. '+codon+(stop?' means stop':' needs '+want));yield* Q.wait(.7);if(miss>=4)return {fail:'Four wrong links. The chain folds the wrong way and the cell breaks it down again.'}}
    yield* Q.wait(.5)}
-  effect(480,.9);Q.say('The chain folds','It is tied to a second chain by bridges of sulphur, and insulin is ready.');q.bar=null;q.count='21 of 21 linked';yield* Q.wait(2.6);return {stars:!miss&&fast>13?3:miss<3?2:1,score:fast-miss*4,lines:['21 building blocks in the right order',(miss?miss+' wrong':'Not one mistake')+', '+fast+' quick answers']}}},
+  effect(480,.9);questAskShow();Q.say('The chain folds','It is tied to a second chain by bridges of sulphur, and insulin is ready.');q.bar=null;q.count='21 of 21 linked';yield* Q.wait(2.6);return {stars:!miss&&fast>13?3:miss<3?2:1,score:fast-miss*4,lines:['21 building blocks in the right order',(miss?miss+' wrong':'Not one mistake')+', '+fast+' quick answers']}}},
 {id:'spark',name:'Short circuit',kind:'Track and burn',line:'Three rebel spots make the heart stumble. Trace them, and burn nothing else.',time:'2 min',age:52,
  story:'The heart keeps stumbling. Three tiny spots in its wall fire before their turn, and a wave runs out from each. You have to find where the wave starts, and switch that spot off with heat.',how:'Follow the sparks upstream: they fly away from the spot. The number shows how late the wave arrives. Under 20, hold Enter to burn. Keep away from the blue node.',touch:'Follow the sparks upstream: they fly away from the spot. The number shows how late the wave arrives. Under 20, hold Burn. Keep away from the blue node.',
  fact:'This is how doctors look for such spots: with a thin wire in the heart they find the place that fires first. Heat then switches off a few millimetres of muscle.',link:['Finding extra beats, 2021','https://pubmed.ncbi.nlm.nih.gov/33533994/'],
@@ -6238,9 +6238,13 @@ for(let b of document.querySelectorAll('#standViews button'))b.onclick=()=>{if(f
 for(let id of ['modelBtn','modelMenu','chartModel'])if($(id))$(id).onclick=()=>openStand();
 
 // ---- The helm: looking, steering, touch, gamepad, settings and the first hints in one place ----
-const helm={look:1,invert:false,level:true,coached:false,capture:false,cruise:false,tapW:0,turn:[0,0],idle:0,dirty:false,far:false,touch:null,eye:null,pad:null,flown:0,looked:0,shown:0};
-try{let s=JSON.parse(localStorage.getItem('nadi.controls')||'{}');helm.look=clamp(+s.look||1,.4,2.5);helm.invert=!!s.invert;helm.level=s.level!==false;helm.coached=!!s.coached}catch{}
-const helmSave=()=>{try{localStorage.setItem('nadi.controls',JSON.stringify({look:helm.look,invert:helm.invert,level:helm.level,coached:helm.coached}))}catch{}};
+const SHIPSIZE=[.4,2.5],helm={look:1,size:1,peek:false,invert:false,level:true,coached:false,capture:false,cruise:false,tapW:0,turn:[0,0],idle:0,dirty:false,far:false,touch:null,eye:null,pad:null,flown:0,looked:0,shown:0};
+try{let s=JSON.parse(localStorage.getItem('nadi.controls')||'{}');helm.look=clamp(+s.look||1,.4,2.5);helm.size=clamp(+s.size||1,...SHIPSIZE);helm.invert=!!s.invert;helm.level=s.level!==false;helm.coached=!!s.coached}catch{}
+const helmSave=()=>{try{localStorage.setItem('nadi.controls',JSON.stringify({look:helm.look,size:helm.size,invert:helm.invert,level:helm.level,coached:helm.coached}))}catch{}};
+// A smaller or a bigger ship. Only its picture changes, it flies the same.
+function shipResize(step,say=true){let h=helm;h.size=clamp(Math.round((h.size+step)*20)/20,...SHIPSIZE);helmSave();if(say)tip('Ship size '+Math.round(h.size*100)+'%'+(!menu&&cockpit?'. C shows the ship.':''),1.6)}
+// While the slider moves, the sheet steps aside and the picture stays live, so that the ship can be seen to grow.
+function helmPeek(){let h=helm,m=$('modal'),back=()=>{if($('setShip')?.matches(':active')){h.back=setTimeout(back,250);return}h.peek=false;m.classList.remove('peek')};clearTimeout(h.back);h.peek=true;m.classList.add('peek');h.back=setTimeout(back,800)}
 // A movement of the hand becomes a turn. The closer the lens, the finer the turn.
 function helmLook(dx,dy,k=1){
  if(bridge||autoPilot&&!biome)return; let s=.0043*helm.look*k/sqrt(max(1,gastric.focus||1));manualYaw+=dx*s;manualPitch=clamp(manualPitch-dy*s*(helm.invert?-1:1),-1.46,1.46);helm.looked+=abs(dx)+abs(dy)
@@ -6307,7 +6311,7 @@ function padInput(dt){
  if(scene3)return;
  if(menu){if(tap(14)||tap(15)||abs(dz(pad.axes[0]))>.51){hovered=(tap(15)||pad.axes[0]>.5)?1:0;selectHost(hovered?'male':'female')}if(tap(2))cycleLayer();if(tap(3))questList();if(tap(0))start(pickHost);return}
  if(tap(9)){pauseMenu();return}if((!biome&&pausedTrip)||shrinking||bridge)return;if(tap(8)&&biome){openChart();return}
- let taken=q.on&&(q.ask||q.gun||q.tap||q.pads);if(!taken){if(tap(0))engage();if(tap(2))popup(true);if(tap(3))$('dive').click();if(tap(4))cycleLayer()}if(tap(1)&&!q.ask)viewChange();if(tap(12)&&biome&&!q.on)zoomTissue(-1);if(tap(11)){let g=gastric;g.focus>1.05?focusBy(1/g.focus):focusBy(1.6)}
+ let taken=q.on&&(q.ask||q.gun||q.tap||q.pads);if(!taken){if(tap(0))engage();if(tap(2))popup(true);if(tap(3))$('dive').click();if(tap(4))cycleLayer()}if(tap(1)&&!q.ask)viewChange();if(tap(12)&&biome&&!q.on)zoomTissue(-1);if(tap(14))shipResize(-.1);if(tap(15))shipResize(.1);if(tap(11)){let g=gastric;g.focus>1.05?focusBy(1/g.focus):focusBy(1.6)}
  axes.x=dz(pad.axes[0]);axes.z=-dz(pad.axes[1]);axes.y=trig;let yaw=fine(pad.axes[2]),pitch=fine(pad.axes[3]);boosting=boosting||!!buttons[10]||!q.pads&&!!buttons[5];
  if(axes.x||axes.z||abs(axes.y)>.06||yaw||pitch){freezeFlight();manualYaw+=yaw*dt*2.3*h.look;manualPitch=clamp(manualPitch-pitch*dt*1.9*h.look*(h.invert?-1:1),-1.46,1.46);h.flown+=(abs(axes.x)+abs(axes.z))*dt;h.looked+=(abs(yaw)+abs(pitch))*dt*90}
 }
@@ -6319,17 +6323,17 @@ function pauseMenu(){
 }
 // ---- One clear sheet with all controls and the settings ----
 const HELMSHEET={
- keys:[['Fly',[['W S','Forward, back'],['A D','Left, right'],['E Q','Up, down'],['Shift','Faster'],['W W','Tap twice: cruise'],['F','Hold still']]],['Look',[['Drag','Turn the ship'],['Right click','Mouse flight on or off'],['Arrows','Turn, a tap aims finely'],['G V','Roll'],['Wheel','Zoom'],['R','Face the way on']]],['Do',[['Click','Choose a place, or fire'],['Space','Fire in a mission, else freeze time'],['1 to 5','Answers and tools'],['X','Go on, one step deeper'],['Z','One step back'],['I','What is this?']]],['Go',[['0','Body map'],['9','Missions'],['O','Organs'],['6','Ride the blood'],['7','Down to the atoms'],['N','3D model'],['Esc','Pause']]]],
+ keys:[['Fly',[['W S','Forward, back'],['A D','Left, right'],['E Q','Up, down'],['Shift','Faster'],['W W','Tap twice: cruise'],['F','Hold still']]],['Look',[['Drag','Turn the ship'],['Right click','Mouse flight on or off'],['Arrows','Turn, a tap aims finely'],['G V','Roll'],['Wheel','Zoom'],['R','Face the way on'],['[ ]','Smaller or bigger ship']]],['Do',[['Click','Choose a place, or fire'],['Space','Fire in a mission, else freeze time'],['1 to 5','Answers and tools'],['X','Go on, one step deeper'],['Z','One step back'],['I','What is this?']]],['Go',[['0','Body map'],['9','Missions'],['O','Organs'],['6','Ride the blood'],['7','Down to the atoms'],['N','3D model'],['Esc','Pause']]]],
  touch:[['Fly',[['Left thumb','Put it down anywhere at the lower left and push'],['Push further','Faster'],['Up, Down','Buttons beside the stick']]],['Look',[['Right thumb','Drag to turn the ship'],['+ and −','Zoom']]],['Do',[['Tap','Choose a place, or hit a target'],['Fire','Hold it to keep firing'],['Push on','A wall gives way after a moment']]]],
- pad:[['Fly',[['Left stick','Fly'],['Triggers','Up and down'],['RB','Faster'],['A','Hold still, or fire in a mission']]],['Look',[['Right stick','Turn the ship'],['Right stick press','Zoom'],['B','Camera']]],['Do',[['Y','Go on, one step deeper'],['X','What is this?'],['LB RB','Tools in a mission'],['View','Body map'],['Menu','Pause']]]]
+ pad:[['Fly',[['Left stick','Fly'],['Triggers','Up and down'],['RB','Faster'],['A','Hold still, or fire in a mission']]],['Look',[['Right stick','Turn the ship'],['Right stick press','Zoom'],['B','Camera'],['D-pad left, right','Ship size']]],['Do',[['Y','Go on, one step deeper'],['X','What is this?'],['LB RB','Tools in a mission'],['View','Body map'],['Menu','Pause']]]]
 };
-const HELMSET=()=>'<div id="sheetSet"><label>Look speed <input id="setLook" type="range" min="0.4" max="2.5" step="0.05" value="'+helm.look+'"><output id="setLookNow"></output></label><label><input id="setInvert" type="checkbox"'+(helm.invert?' checked':'')+'> Swap up and down</label><label><input id="setLevel" type="checkbox"'+(helm.level?' checked':'')+'> Keep the ship level</label></div>';
+const HELMSET=()=>'<div id="sheetSet"><label class="shipRow">Ship size <input id="setShip" type="range" min="'+SHIPSIZE[0]+'" max="'+SHIPSIZE[1]+'" step="0.05" value="'+helm.size+'"><output id="setShipNow"></output></label><label>Look speed <input id="setLook" type="range" min="0.4" max="2.5" step="0.05" value="'+helm.look+'"><output id="setLookNow"></output></label><label><input id="setInvert" type="checkbox"'+(helm.invert?' checked':'')+'> Swap up and down</label><label><input id="setLevel" type="checkbox"'+(helm.level?' checked':'')+'> Keep the ship level</label></div>';
 function controlSheet(kind){
  keymap={};releaseStick();helmCapture(false);kind=kind||(helm.pad?'pad':onTouch()?'touch':'keys');$('kind').textContent='Help and settings';
  let tab=(k,s)=>'<button type="button" data-sheet="'+k+'" aria-pressed="'+(k===kind)+'">'+s+'</button>';
  $('popup').innerHTML='<h2>Controls</h2><div id="sheetTabs" role="group" aria-label="Device">'+tab('keys','Keyboard and mouse')+tab('touch','Touch')+tab('pad','Gamepad')+'</div>'+HELMSET()+'<div id="sheet" class="'+kind+'">'+HELMSHEET[kind].map(([t,l])=>'<section><h3>'+t+'</h3><dl>'+l.map(([a,b])=>'<div><dt>'+(kind==='keys'?a.replace(/^(\S) (\S)$/,'<kbd>$1</kbd><kbd>$2</kbd>').replace(/^([^<]+)$/,'<kbd>$1</kbd>'):a)+'</dt><dd>'+b+'</dd></div>').join('')+'</dl></section>').join('')+'</div><div class="targets"><button id="sheetAbout">How this flight works</button><button id="sheetHints">Show the first hints again</button></div>';
  for(let b of document.querySelectorAll('#sheetTabs button'))b.onclick=()=>controlSheet(b.dataset.sheet);
- let show=()=>$('setLookNow').textContent=Math.round(helm.look*100)+'%';show();$('setLook').oninput=e=>{helm.look=clamp(+e.target.value,.4,2.5);show();helmSave()};$('setInvert').onchange=e=>{helm.invert=e.target.checked;helmSave()};$('setLevel').onchange=e=>{helm.level=e.target.checked;helmSave()};
+ let show=()=>{$('setLookNow').textContent=Math.round(helm.look*100)+'%';$('setShipNow').textContent=Math.round(helm.size*100)+'%'};show();$('setShip').oninput=e=>{shipResize(+e.target.value-helm.size,false);show();helmPeek()};$('setLook').oninput=e=>{helm.look=clamp(+e.target.value,.4,2.5);show();helmSave()};$('setInvert').onchange=e=>{helm.invert=e.target.checked;helmSave()};$('setLevel').onchange=e=>{helm.level=e.target.checked;helmSave()};
  $('sheetAbout').onclick=()=>{$('kind').textContent='How this flight works';$('popup').innerHTML=helpScience();$('popup').parentElement.scrollTop=0};$('sheetHints').onclick=()=>{helm.coached=false;helm.flown=helm.looked=helm.shown=0;helmSave();hidePop();tip('The hints appear during the flight.',1.6)};
  $('resume').textContent=menu?'Back':'Keep flying';$('modal').hidden=false
 }
@@ -6545,6 +6549,7 @@ canvas.onwheel=e=>{if(menu||shrinking||(!biome&&pausedTrip)||bridge)return;e.pre
 for(let b of document.querySelectorAll('#pad [data-key]')){b.onpointerdown=e=>{untrack();b.setPointerCapture(e.pointerId);keymap[b.dataset.key]=true};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keymap[b.dataset.key]=false}
 onkeydown=e=>{let c=e.code;if(!$('archive').hidden)return;if(figure.open&&$('modal').hidden){if(quest.on&&questKey(c)){e.preventDefault();return}standKey(e);return}if(chart.open){if(quest.pick&&c==='Escape'){questQuit();return}chartKey(e);return}if(!$('modal').hidden){if(c==='Escape')hidePop();return}
 if(quest.on&&(e.repeat&&/Enter|Space/.test(c)&&(quest.tap||quest.gun)||questKey(c))){e.preventDefault();return}
+if((c==='BracketLeft'||c==='BracketRight')&&!/^(search|text)$/.test(document.activeElement?.type||'')){shipResize(c==='BracketLeft'?-.1:.1);return}
 if(biome&&c==='KeyN'){if(!e.repeat&&!quest.on)openStand();return}if(biome&&!e.repeat&&(!bridge||vital===deep&&/^(Digit|Numpad)[1-7]$/.test(c)))scienceKey(c);if(c==='KeyZ'&&!e.repeat)zoomTissue(-1);if(!biome&&c==='KeyK'&&!e.repeat)toggleSkin();if(c==='KeyL'&&!e.repeat)cycleLayer();if(menu){if(c==='Digit9'){questList();return}if(c==='KeyN'&&document.activeElement?.type!=='search'){openStand();return}if(c==='Digit1')start('female');if(c==='Digit2')start('male');if(document.activeElement?.tagName!=='INPUT'){if(c==='ArrowLeft')selectHost('female');if(c==='ArrowRight')selectHost('male')}return}
 if(c==='Space')e.preventDefault();if(e.repeat)return;helmKey(c);if(c==='Digit0'||c==='Numpad0'){openChart();return}if(bridge&&!['Space','Escape','KeyR'].includes(c))return;
 if(['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(c)&&!shrinking)freezeFlight();
@@ -6556,7 +6561,8 @@ function resize(){fit();fullPane();$('screen').style.setProperty('--vh',H/100+'p
 onresize=resize;
 function loop(ms){
 let dt=clamp((ms-frameMs)*.001,.0001,.089);frameMs=ms;padInput(dt);helmStep(dt);audioStep();
-if(!$('modal').hidden||!$('archive').hidden||document.hidden){requestAnimationFrame(loop);return}
+if(!$('modal').hidden&&!helm.peek||!$('archive').hidden||document.hidden){requestAnimationFrame(loop);return}
+if(!$('modal').hidden)dt=.0001;
 if(figure.open){time+=dt;elapsed+=dt;if(quest.on)questStep(dt);if(figure.open){paintStand(dt);requestAnimationFrame(loop);return}}
 if(pausedTrip&&!biome)dt=0;
 time+=dt;elapsed+=dt;gl.useProgram(prog);gl.depthMask(true);

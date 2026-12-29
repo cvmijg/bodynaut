@@ -207,7 +207,7 @@ header .tool{background:#170e0ebf;color:#f5f0e7;border-color:#ffebc442}header .t
 .pop:not(#cold){background:#1f0e0b;border-color:#ffc38959;color:#ffefde}.pop:not(#cold) #kind{color:#ffcf9f;font:600 14px 'Segoe UI',sans-serif;text-transform:none;letter-spacing:0}.pop:not(#cold) p{color:#ecd6c6}.pop:not(#cold) p.note{color:#cdb09d}.pop:not(#cold) .targets button{background:#4a2118;color:#ffe6cf;min-height:44px;padding:0 17px;border-radius:9px;font-size:15px}.pop:not(#cold) .targets button:hover{background:#633023}.pop:not(#cold) .targets button.lead{background:#ffc27d;color:#2a1405;font-weight:600;padding:0 24px}.pop:not(#cold) .targets button.lead:hover{background:#ffdcb0}.pop:not(#cold) :is(#resume,#close){background:none;border:1px solid #ffc38952;color:#ffdcb8}.pop:not(#cold) :is(#resume,#close):hover{background:#ffc3891f}.pop:not(#cold) .targets button[aria-pressed=true]{background:#ffc98e;color:#2b1608}.pop:not(#cold) .half .targets button{min-height:36px;padding:0 13px;font-size:14px}.pop:not(#cold) .targets button:disabled{opacity:.45}.pop:not(#cold) .tool{background:#2c130e;border-color:#ffc38952;color:#ffdcb8;margin-bottom:8px}.pop:not(#cold) .tool:hover{background:#4a2118}
 #questGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:9px;margin:4px 0 18px}#questGrid button{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-content:start;text-align:left;padding:12px 14px 11px;border-radius:10px;background:#34160f;border:1px solid #ffc3892e;color:#ffefde;font-weight:400}#questGrid button:hover{background:#4a2118;border-color:#ffc38999}#questGrid b{font-size:16.5px;font-weight:600;grid-column:1/-1}#questGrid span{grid-column:1/-1;font-size:13.5px;line-height:1.35;color:#e6cfbf}#questGrid small{font:500 12.5px 'Segoe UI',sans-serif;text-transform:none;letter-spacing:0;color:#cfa88f;align-self:end;margin-top:4px}#questGrid i{font-style:normal;color:#ffc97f;letter-spacing:1px;align-self:end}#questGrid i.open{color:#8d6654}.pop:has(#questGrid){width:min(800px,96vw)}.questDone p.stars{font-size:44px;line-height:1.1;color:#ffc97f!important;letter-spacing:5px;margin:4px 0 8px}.questDone .fact{padding:12px 15px;border-radius:10px;background:#34160f}
 @media(max-width:720px){#goRow{width:100%}#missionBtn{min-height:46px;font-size:17px;padding:0 18px}#quest{left:4%;top:calc(10% + 38px);width:min(62vw,250px);padding:8px 11px 10px;font-size:12px}#questTask{font-size:16px}#questTime{font-size:18px}#questAsk button{min-height:38px;font-size:14px}#screen.questing #chartCard{display:none}#quest.onmap{width:calc(100vw - 20px);top:auto;bottom:12px;left:10px;transform:none}#fireBtn{width:66px;height:66px;right:5%;bottom:30%}.gas .questing #lessZoom,.gas .questing #plusZoom,.gas .questing #focusLevel{display:none}}
-@media(max-width:720px) and (max-height:620px){#missionBtn{min-height:38px;font-size:15px}}@media(max-height:510px){#quest{top:calc(18% + 32px);width:232px;padding:6px 11px 8px;font-size:11.5px}#questTask{font-size:15px}#missionBtn{min-height:38px;font-size:15px;padding:0 14px}#fireBtn{width:58px;height:58px;bottom:18%;right:3.5%}#questAsk:not(.letters){grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px}#questAsk button{min-height:32px;font-size:12.5px;padding:0 8px}#questTrack{margin-top:6px}#quest:has(#questAsk:not([hidden])){width:276px}#quest:has(#questAsk:not([hidden])) :is(#questTrack,#questRow){display:none}#screen.questing #chartCard{display:none}#quest.onmap{left:auto;right:10px;top:auto;bottom:10px;transform:none;width:300px}}
+@media(max-width:720px) and (max-height:620px){#missionBtn{min-height:38px;font-size:15px}}@media(max-height:510px){#quest{top:calc(18% + 32px);width:232px;padding:6px 11px 8px;font-size:11.5px}#questTask{font-size:15px}#missionBtn{min-height:38px;font-size:15px;padding:0 14px}#fireBtn{width:58px;height:58px;bottom:calc(15% - 15px);right:3.5%}#questAsk:not(.letters){grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:6px}#questAsk button{min-height:32px;font-size:12.5px;padding:0 8px}#questTrack{margin-top:6px}#quest:has(#questAsk:not([hidden])){width:276px}#quest:has(#questAsk:not([hidden])) :is(#questTrack,#questRow){display:none}#screen.questing #chartCard{display:none}#quest.onmap{left:auto;right:10px;top:auto;bottom:10px;transform:none;width:300px}}
 @media(prefers-reduced-motion:reduce){#questTask.new{animation:none}}
 /* Helm: crosshair, first hints, controls sheet, pause */
 #aimRing{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:1.5px solid #fff3dfb8;border-radius:50%;z-index:3;pointer-events:none;transition:transform .12s,border-color .12s;filter:drop-shadow(0 0 2px #1a0605)}
@@ -240,6 +240,11 @@ header .tool{background:#170e0ebf;color:#f5f0e7;border-color:#ffebc442}header .t
 #sheetSet input{accent-color:#ffc27d}
 #sheetSet input[type=checkbox]{width:18px;height:18px}
 #sheetSet output{min-width:44px;font-variant-numeric:tabular-nums}
+.mask.peek{background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.mask.peek .pop{background:none!important;border-color:transparent!important;box-shadow:none;scrollbar-color:transparent transparent}
+.mask.peek .pop *{visibility:hidden}
+.mask.peek .shipRow,.mask.peek .shipRow *{visibility:visible}
+.mask.peek .shipRow{background:#1f0e0bd9;box-shadow:0 0 0 9px #1f0e0bd9;border-radius:3px}
 .pop:has(.pauseList){width:min(440px,92vw)}
 .pauseList{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
 .pauseList button{width:100%}
@@ -248,6 +253,9 @@ header .tool{background:#170e0ebf;color:#f5f0e7;border-color:#ffebc442}header .t
 @media(max-height:510px) and (min-width:560px){#goRow{gap:6px}#goRow #modelMenu,#goRow #missionBtn{min-height:38px;font-size:15px;padding:0 13px}}
 @media(max-width:400px){#goRow{gap:6px}#goRow button{flex:1 1 auto;padding:0 8px!important;font-size:15.5px!important}}
 @media(max-height:510px){#quest:has(#questPads:not([hidden])):not(.onmap){width:min(330px,40vw)}#questPads{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:5px}#questPads.many button:last-child{grid-column:auto}#questPads button{min-height:34px;padding:2px 3px;font-size:12px;line-height:1.1;flex-direction:column;gap:3px}#questPads span{white-space:normal}#questPads i{width:18px;height:4px;border-radius:2px}#questPads[hidden]{display:none}#coach{bottom:auto;top:27%;font-size:12.5px}#coach span{padding:5px 9px}}
+/* A phone held sideways: the stick at the left thumb, the buttons at the right one, nothing over the ship. In a mission the tools move beside the logo, which leaves its box room above the stick. */
+@media(max-height:510px){.gas #flight #pad{--edge:5vw;left:auto;right:var(--edge);transform:none;gap:4px}.gas #flight #pad #stick{left:auto;right:calc(95vw - 77px - var(--edge))}.gas #flight #pad :is([data-key=KeyS],[data-key=KeyW]){display:none}#screen:has(#fireBtn:not([hidden])) #flight #pad{--edge:calc(3.5vw + 68px)}
+.gas #flight.questing #scienceTools{top:15px;left:62px}#quest:not(.onmap){top:54px}#questHint{margin-top:3px!important;line-height:1.25}#questAsk.triplets{grid-template-columns:repeat(4,minmax(0,1fr))}#questAsk.triplets button{min-height:38px;padding:0 3px;font-size:16px;letter-spacing:.5px;line-height:1.1;justify-content:center;text-align:center;white-space:normal}}
 </style></head><body><main id="screen">
 <div id="void"></div><canvas id="world" aria-label="Three-dimensional human body and shrinkable exploration ship"></canvas>
 <div id="hangar">
@@ -308,7 +316,7 @@ header .tool{background:#170e0ebf;color:#f5f0e7;border-color:#ffebc442}header .t
  const broke='The download broke off. Please check the connection.',buf=new Uint8Array(all);let n=0,last=0;
  try{
   await Promise.all([8000000,8000000,7609292].map(async(size,i)=>{let at=i*8000000,end=at+size;
-   const r=await fetch('body-'+(i+1)+'.bin?v=4b71e24723');if(!r.ok)throw Error('status '+r.status);
+   const r=await fetch('body-'+(i+1)+'.bin?v=dbbfdae44a');if(!r.ok)throw Error('status '+r.status);
    for(const read=r.body.getReader();;){
    const {done,value}=await read.read();if(done)break;if(at+value.length>end)throw Error('size');buf.set(value,at);at+=value.length;n+=value.length;
    const t=performance.now();if(t-last>80||n===all){last=t;id('gateBar').style.width=100*n/all+'%';id('gateNow').textContent=Math.round(n/1e6)+' of '+Math.round(all/1e6)+' MB'}
@@ -319,6 +327,6 @@ header .tool{background:#170e0ebf;color:#f5f0e7;border-color:#ffebc442}header .t
  }catch(e){console.warn(e);fail(broke);return}
  id('gateSay').textContent='Building the body.';await new Promise(r=>setTimeout(r,30));
  let o=0;window.NADI_PACK=parts.map(([k,l])=>[k,buf.subarray(o,o+=l)]);
- const s=document.createElement('script');s.src='game.js?v=4b71e24723';s.onerror=()=>fail(broke);document.body.append(s)
+ const s=document.createElement('script');s.src='game.js?v=dbbfdae44a';s.onerror=()=>fail(broke);document.body.append(s)
 })();
 </script></body></html>
